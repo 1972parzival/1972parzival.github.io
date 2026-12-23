@@ -5,106 +5,128 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stirling Engine Power Simulation</title>
 <style>
+/* Theme values mirror src/index.css; this page runs in an iframe and can't inherit them. */
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url('assets/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Semi Condensed'; font-weight: 500; font-display: swap; src: url('assets/fonts/barlow-semi-condensed-latin-500-normal.woff2') format('woff2'); }
+:root {
+  color-scheme: dark;
+  --red: #ff493d;
+  --text: #f6f5f4;
+  --sub: #b4b4b4;
+  --soft: #909090;
+  --line: #393939;
+  --panel: #080808;
+  --amber: #d99a3c;
+  --cold: #8ab4d8;
+  --mono: 'IBM Plex Mono', 'Courier New', monospace;
+  --sans: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  background: #000;
+  scrollbar-color: #393939 #000;
+  scrollbar-width: thin;
+}
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: system-ui, -apple-system, sans-serif;
-  background: #f4f4f0;
-  color: #1c1c1a;
-  padding: 1.5rem;
-  max-width: 880px;
+  font: 400 13px/1.5 var(--mono);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  background: #000;
+  color: var(--text);
+  padding: clamp(18px, 3.5vw, 36px);
+  max-width: 1180px;
   margin: 0 auto;
 }
-h1 { font-size: 1.15rem; font-weight: 600; margin-bottom: 1.2rem; }
+::selection { color: #000; background: var(--red); }
+h1 { font: 500 26px/1.2 var(--sans); margin-bottom: 22px; }
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
-  gap: 9px;
-  margin-bottom: 1.4rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  padding: 1px;
+  background: var(--line);
+  margin-bottom: 32px;
 }
 .stat {
-  background: #e8e8e3;
-  border-radius: 8px;
-  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--panel);
+  padding: 13px 14px;
 }
-.stat.highlight { background: #ddeef9; }
-.stat.warn      { background: #fce8dc; }
-.stat-label { font-size: 11px; color: #666; margin-bottom: 4px; }
-.stat-value { font-size: 19px; font-weight: 600; color: #1c1c1a; }
-.stat-unit  { font-size: 11px; font-weight: 400; color: #999; margin-left: 2px; }
+.stat.highlight { box-shadow: inset 0 2px var(--text); }
+.stat.warn      { box-shadow: inset 0 2px var(--red); }
+.stat-label { font-size: 12px; line-height: 1.4; color: var(--sub); }
+.stat-value { font: 500 28px/1.1 var(--sans); font-variant-numeric: tabular-nums; }
+.stat-unit  { font: 400 12px var(--mono); color: var(--soft); margin-left: 4px; }
 .section-head {
-  font-size: 11px;
-  font-weight: 600;
-  color: #888;
+  font-size: 12px;
+  color: var(--red);
   text-transform: uppercase;
-  letter-spacing: .06em;
-  margin: 1.2rem 0 0.5rem;
+  letter-spacing: .085em;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin: 24px 0 10px;
 }
-.row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 9px;
-}
-.row label {
-  font-size: 13px;
-  color: #444;
-  min-width: 162px;
-  flex-shrink: 0;
-}
-.row input[type="range"] {
+.row { display: flex; align-items: center; gap: 16px; min-height: 32px; }
+.row label { color: var(--sub); width: 172px; flex-shrink: 0; }
+.row .readout { min-width: 76px; text-align: right; }
+input[type="range"] {
+  --fill: 50%;
+  -webkit-appearance: none;
+  appearance: none;
   flex: 1;
-  accent-color: #2d7dd2;
+  min-width: 0;
+  height: 24px;
+  background: transparent;
   cursor: pointer;
 }
-.row .readout {
-  font-size: 13px;
-  font-weight: 600;
-  min-width: 60px;
-  text-align: right;
-  color: #1c1c1a;
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--red) var(--fill), #474747 var(--fill));
 }
-.hint {
-  font-size: 12px;
-  color: #aaa;
-  margin-left: 172px;
-  margin-bottom: 0.4rem;
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 18px;
+  margin-top: -8px;
+  background: var(--red);
+  border: 0;
+  border-radius: 0;
 }
-.toolbar {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 0.8rem;
-  margin-bottom: 0.4rem;
-}
+input[type="range"]::-moz-range-track { height: 2px; background: #474747; }
+input[type="range"]::-moz-range-progress { height: 2px; background: var(--red); }
+input[type="range"]::-moz-range-thumb { width: 10px; height: 18px; background: var(--red); border: 0; border-radius: 0; }
+input[type="range"]:hover::-webkit-slider-thumb { background: #ff736a; }
+input[type="range"]:hover::-moz-range-thumb { background: #ff736a; }
+input[type="range"]:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.hint, .note { font-size: 12px; color: var(--soft); }
+.hint { margin: 4px 0 0 188px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 24px; }
 button {
-  font-size: 13px;
-  padding: 6px 18px;
+  font: inherit;
+  color: var(--text);
+  padding: 9px 18px;
   cursor: pointer;
-  border: 1px solid #bbb;
-  border-radius: 7px;
-  background: #fff;
-  color: #333;
+  border: 1px solid #535353;
+  border-radius: 0;
+  background: transparent;
+  transition: color .15s, background-color .15s, border-color .15s;
 }
-button:hover { background: #ececec; }
-.chart-block { margin-top: 1.4rem; }
+button:hover { background: var(--red); border-color: var(--red); color: #000; }
+.chart-block { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 22px; }
 .chart-wrap  { position: relative; width: 100%; }
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 7px;
-  font-size: 12px;
-  color: #666;
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; font-size: 12px; color: var(--sub); }
+.legend > span { display: flex; align-items: center; gap: 8px; }
+.swatch { width: 22px; border-top: 2px solid; flex-shrink: 0; }
+.swatch.dashed { border-top-style: dashed; }
+@media (max-width: 640px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row { flex-wrap: wrap; gap: 0 12px; margin-bottom: 8px; }
+  .row label { flex: 1; width: auto; }
+  .row input[type="range"] { order: 1; flex: 0 0 100%; }
+  .hint { margin-left: 0; }
 }
-.legend span { display: flex; align-items: center; gap: 6px; }
-.swatch { width: 22px; height: 3px; border-radius: 2px; display: inline-block; }
-.swatch-dashed {
-  width: 22px;
-  height: 0;
-  border-top: 2px dashed #888;
-  display: inline-block;
-  vertical-align: middle;
-}
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
 </style>
 </head>
 <body>
@@ -176,7 +198,7 @@ button:hover { background: #ececec; }
 
 <div class="toolbar">
   <button id="btn-reset">↺ Reset</button>
-  <span style="font-size:12px;color:#aaa;">1 s real-time = 1 min engine time</span>
+  <span class="note">1 s real-time = 1 min engine time</span>
 </div>
 
 <!-- Chart 1: power output -->
@@ -185,7 +207,7 @@ button:hover { background: #ececec; }
     <canvas id="chart-power"></canvas>
   </div>
   <div class="legend">
-    <span><span class="swatch" style="background:#2d7dd2;"></span>Output power (W)</span>
+    <span><span class="swatch" style="color:var(--text);"></span>Output power (W)</span>
   </div>
 </div>
 
@@ -195,10 +217,10 @@ button:hover { background: #ececec; }
     <canvas id="chart-heat"></canvas>
   </div>
   <div class="legend">
-    <span><span class="swatch" style="background:#d85a30;"></span>Heat input required (W)</span>
-    <span><span class="swatch" style="background:#2d7dd2;"></span>Useful work out (W)</span>
-    <span><span class="swatch" style="background:#ba7517;"></span>Insulation losses (W)</span>
-    <span><span class="swatch" style="background:#888;"></span>Heat rejected to cold side (W)</span>
+    <span><span class="swatch" style="color:var(--red);"></span>Heat input required (W)</span>
+    <span><span class="swatch" style="color:var(--text);"></span>Useful work out (W)</span>
+    <span><span class="swatch dashed" style="color:var(--amber);"></span>Insulation losses (W)</span>
+    <span><span class="swatch dashed" style="color:var(--soft);"></span>Heat rejected to cold side (W)</span>
   </div>
 </div>
 
@@ -208,9 +230,9 @@ button:hover { background: #ececec; }
     <canvas id="chart-temp"></canvas>
   </div>
   <div class="legend">
-    <span><span class="swatch" style="background:#d85a30;"></span>Hot side (°C)</span>
-    <span><span class="swatch" style="background:#1d9e75;"></span>Cold side (°C)</span>
-    <span><span class="swatch-dashed"></span>Ambient (°C)</span>
+    <span><span class="swatch" style="color:var(--red);"></span>Hot side (°C)</span>
+    <span><span class="swatch" style="color:var(--cold);"></span>Cold side (°C)</span>
+    <span><span class="swatch dashed" style="color:var(--soft);"></span>Ambient (°C)</span>
   </div>
 </div>
 
@@ -278,10 +300,13 @@ button:hover { background: #ececec; }
   }
 
   // --- chart setup helper ---
-  var gridColor = 'rgba(0,0,0,0.08)';
+  var css = getComputedStyle(document.documentElement);
+  function token(name) { return css.getPropertyValue('--' + name).trim(); }
+  var gridColor = '#1f1f1f';
+  Chart.defaults.font.family = token('mono');
 
   function makeTicks(extra) {
-    return Object.assign({ color: '#888', font: { size: 11 } }, extra || {});
+    return Object.assign({ color: token('soft'), font: { size: 11 } }, extra || {});
   }
 
   function baseOptions(yCallback) {
@@ -291,7 +316,17 @@ button:hover { background: #ececec; }
       animation: false,
       plugins: {
         legend: { display: false },
-        tooltip: { mode: 'index', intersect: false }
+        tooltip: {
+          mode: 'index',
+          intersect: false,
+          backgroundColor: token('panel'),
+          borderColor: token('line'),
+          borderWidth: 1,
+          cornerRadius: 0,
+          padding: 10,
+          titleColor: token('text'),
+          bodyColor: token('sub')
+        }
       },
       scales: {
         x: {
@@ -314,8 +349,8 @@ button:hover { background: #ececec; }
       datasets: [{
         label: 'Output power (W)',
         data: [],
-        borderColor: '#2d7dd2',
-        backgroundColor: 'rgba(45,125,210,0.10)',
+        borderColor: token('text'),
+        backgroundColor: 'rgba(246,245,244,0.07)',
         borderWidth: 2,
         pointRadius: 0,
         tension: 0.35,
@@ -333,8 +368,7 @@ button:hover { background: #ececec; }
         {
           label: 'Heat input (W)',
           data: [],
-          borderColor: '#d85a30',
-          backgroundColor: 'rgba(216,90,48,0.07)',
+          borderColor: token('red'),
           borderWidth: 2,
           pointRadius: 0,
           tension: 0.35,
@@ -343,8 +377,7 @@ button:hover { background: #ececec; }
         {
           label: 'Work out (W)',
           data: [],
-          borderColor: '#2d7dd2',
-          backgroundColor: 'rgba(45,125,210,0.07)',
+          borderColor: token('text'),
           borderWidth: 2,
           pointRadius: 0,
           tension: 0.35,
@@ -353,7 +386,7 @@ button:hover { background: #ececec; }
         {
           label: 'Insulation losses (W)',
           data: [],
-          borderColor: '#ba7517',
+          borderColor: token('amber'),
           borderWidth: 2,
           borderDash: [4, 3],
           pointRadius: 0,
@@ -363,7 +396,7 @@ button:hover { background: #ececec; }
         {
           label: 'Heat rejected to cold (W)',
           data: [],
-          borderColor: '#888',
+          borderColor: token('soft'),
           borderWidth: 1.5,
           borderDash: [6, 4],
           pointRadius: 0,
@@ -383,7 +416,7 @@ button:hover { background: #ececec; }
         {
           label: 'Hot (°C)',
           data: [],
-          borderColor: '#d85a30',
+          borderColor: token('red'),
           borderWidth: 2,
           pointRadius: 0,
           tension: 0.35,
@@ -392,7 +425,7 @@ button:hover { background: #ececec; }
         {
           label: 'Cold (°C)',
           data: [],
-          borderColor: '#1d9e75',
+          borderColor: token('cold'),
           borderWidth: 2,
           pointRadius: 0,
           tension: 0.35,
@@ -401,7 +434,7 @@ button:hover { background: #ececec; }
         {
           label: 'Ambient (°C)',
           data: [],
-          borderColor: '#888',
+          borderColor: token('soft'),
           borderWidth: 1.5,
           borderDash: [5, 4],
           pointRadius: 0,
@@ -504,6 +537,9 @@ button:hover { background: #ececec; }
     el('d-water').textContent = p.water + ' kg';
     el('d-amb').textContent   = p.amb   + ' °C';
     el('d-ins').textContent   = p.ins   + ' / 10';
+    document.querySelectorAll('input[type="range"]').forEach(function (i) {
+      i.style.setProperty('--fill', (i.value - i.min) / (i.max - i.min) * 100 + '%');
+    });
   }
 
   // --- reset ---
@@ -536,6 +572,9 @@ button:hover { background: #ececec; }
 
   updateLabels();
   reset();
+  document.fonts.load('11px "IBM Plex Mono"').then(function () {
+    [pChart, hChart, tChart].forEach(function (ch) { ch.update('none'); });
+  });
 
 }());
 </script>

@@ -1,0 +1,69 @@
+[
+  {
+    "category": "The Aii3 Rover",
+    "items": [
+      {
+        "id": "01",
+        "slug": "aii3-rover",
+        "file": "rover.stl",
+        "name": "Aii3 Rover",
+        "summary": "Six-wheel exploration rover for uneven terrain.",
+        "overview": "The rocker-bogie suspension lets the wheels climb over obstacles one at a time. A camera mounted above the chassis gives the operator a view from the rover.",
+        "specs": {
+          "Suspension": "Rocker-bogie",
+          "Drive": "Worm gears",
+          "Camera": "Wi-Fi"
+        }
+      }
+    ]
+  },
+  {
+    "category": "HomeLab Products",
+    "items": [
+      {
+        "id": "02",
+        "slug": "aquaphyto",
+        "file": "aquaphyto.obj",
+        "name": "Aii3 Algae Grower",
+        "summary": "Automated algae cultivation unit for home labs.",
+        "overview": "AquaPhyto brings the culture tank, sensors and pump together in one benchtop system. A web interface tracks conditions in the tank and controls the pump and agitation cycles.",
+        "specs": {
+          "Project": "AquaPhyto",
+          "Monitoring": "Nutrients, temperature, humidity and pH",
+          "Controls": "Web interface"
+        }
+      }
+    ]
+  },
+  {
+    "category": "Everyday Tools",
+    "items": [
+      {
+        "id": "03",
+        "slug": "spray-assist",
+        "file": "sprayassist.obj",
+        "name": "Spray Assist",
+        "summary": "Trigger grip for aerosol cans.",
+        "overview": "A printed grip and trigger make it easier to hold, shake and spray an aerosol can. The bolted base keeps the can aligned with the handle throughout the stroke.",
+        "specs": {
+          "Mount": "Bolted holder",
+          "Actuation": "Hand trigger",
+          "Construction": "3D printed"
+        }
+      },
+      {
+        "id": "04",
+        "slug": "screwdriver",
+        "file": "screwdriver.obj",
+        "name": "3D Printed Screwdriver",
+        "summary": "Magnetic driver with a printed grip.",
+        "overview": "A compact handle built around a hex shaft. Magnets hold the shaft and bit in place, and a printed adapter lets the driver take standard bits.",
+        "specs": {
+          "Shaft": "Hex",
+          "Bit retention": "Neodymium magnet",
+          "Handle": "3D printed"
+        }
+      }
+    ]
+  }
+]

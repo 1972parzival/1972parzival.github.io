@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Drive a wireframe aii3 rover across rough terrain, using the same W/A/S/D commands as the real one.">
+<link rel="icon" href="../favicon.ico">
+<title>drive the rover | aii3</title>
+<style>
+@font-face{font-family:plex;src:url(mono.woff2) format("woff2");font-display:swap}
+@font-face{font-family:stencil;src:url(stencil.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;font:15px/1.45 plex,"Courier New",monospace;overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.app{display:grid;grid-template-columns:244px 1fr;height:100dvh}
+aside{border-right:1px solid #777;padding:24px 14px;display:flex;flex-direction:column;gap:24px;overflow-y:auto}
+h1,h2{font-size:15px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin:0 8px}
+nav{display:flex;justify-content:space-between}nav a{display:block;padding:8px;text-decoration:none}
+nav a:hover,.keys button:hover{background:#333}
+.keys{display:grid;grid-template-columns:1fr 1fr}
+.keys button{text-align:left;padding:6px 7px;white-space:nowrap;border:1px solid transparent}
+.keys kbd{font:inherit;display:inline-block;width:2ch}
+.keys button.on{background:#1b1b1b;border-color:#777}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 8px;font-variant-numeric:tabular-nums}
+dt{color:#aaa}dd{margin:0;text-align:right}
+.plate{margin:auto 12px 0;background:#000;border:1px solid #4a0d0d;border-radius:14px;padding:12px 16px;color:#c22222;font-family:stencil,sans-serif;text-align:center}
+.plate b{display:block;font-size:52px;line-height:1.1;font-weight:400}
+.plate span{display:block;text-align:left}
+main{position:relative;overflow:hidden;min-width:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+pre{position:absolute;inset:0;margin:0;display:none;font:10px/10px "Courier New",monospace;pointer-events:none;overflow:hidden}
+.ascii pre{display:block}.ascii canvas{opacity:0}
+.head{position:absolute;top:24px;left:28px;right:28px;display:flex;justify-content:space-between;gap:20px;pointer-events:none;text-shadow:0 0 4px #000,0 0 4px #000}
+.log{position:absolute;left:28px;bottom:28px;max-width:58ch;background:#000;border:1px solid #777;padding:14px 16px}
+.log p{margin:0}.log a,.log .act{display:inline-block;margin:10px 18px 0 0;text-decoration:underline}
+.log .show{display:none}
+.log.min{padding:0}.log.min>:not(.show){display:none}.log.min .show{display:block;padding:9px 14px}
+.over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;cursor:default;image-rendering:pixelated}
+#map{inset:62px 28px auto auto;width:150px;height:150px;border:1px solid #555;background:#000;pointer-events:none;image-rendering:auto}
+#names span{position:absolute;left:0;top:0;background:#000;border:1px solid #777;padding:2px 8px;white-space:nowrap;pointer-events:none}
+.shot{position:absolute;right:28px;bottom:28px;border:1px solid #777;background:#000;text-align:center;padding:6px;text-decoration:none}
+.shot img{display:block;width:190px;margin-bottom:4px}
+.stick{display:none}
+dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:#000;color:#fff;border:1px solid #888;padding:22px}
+dialog::backdrop{background:#000b}
+dialog h2{margin:0 0 16px}
+fieldset{border:0;border-top:1px solid #555;margin:0;padding:14px 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 10px}
+legend{padding:0 10px 0 0;color:#aaa}
+fieldset label{display:block;padding:8px 10px;border:1px solid transparent;cursor:pointer}
+fieldset label:hover{background:#222}
+fieldset label:has(:checked){border-color:#888;background:#1b1b1b}
+fieldset label:has(:focus-visible){outline:2px solid #fff}
+fieldset label:has(:disabled){opacity:.45;cursor:default}
+fieldset small{display:block;font-size:13px;color:#bbb;line-height:1.35}
+input[type=radio],input[type=checkbox]{accent-color:#fff;margin:0 8px 0 0}
+input[type=text]{font:inherit;color:#fff;background:#000;border:1px solid #888;padding:9px 10px;width:100%;margin-top:4px}
+.head span{background:#000a;padding:0 4px}
+#form>.row{position:sticky;bottom:-22px;background:#000;margin:0 -22px -22px;padding:12px 22px;border-top:1px solid #555}
+.row{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}
+.btn{border:1px solid #888;padding:10px 16px;text-decoration:none;display:inline-block}
+.btn:hover{background:#333}.btn.main{background:#fff;color:#000}.btn.main:hover{background:#ccc}
+#card{position:static;width:100%;height:auto;cursor:default;border:1px solid #555;margin-bottom:12px;touch-action:auto}
+#stats{grid-template-columns:repeat(2,auto 1fr);margin:0 0 14px}
+.pad{display:none}
+.fail{position:absolute;inset:0;display:grid;place-content:center;padding:30px;text-align:center;background:#000}
+@media(max-height:880px){.plate{display:none}}
+[hidden]{display:none!important}
+@media(max-width:800px),(max-height:500px){
+ .app{display:block;position:relative}
+ aside{position:absolute;z-index:2;inset:0 0 auto;border:0;padding:max(8px,env(safe-area-inset-top)) 6px 0;display:block;overflow:visible;pointer-events:none}
+ aside>*{pointer-events:auto}
+ h1,.plate{display:none}
+ nav{display:flex;justify-content:space-between}nav a{padding:12px 10px}
+ .keys{display:none}
+ dl{grid-template-columns:repeat(4,auto);font-size:13px;gap:2px 8px;margin:0 10px;pointer-events:none}
+ main{height:100dvh}
+ .head{top:118px;left:16px;right:16px;font-size:13px}
+ #map{top:148px;right:16px;width:88px;height:88px}
+ .shot{right:16px;bottom:auto;top:246px;font-size:12px}.shot img{width:76px}
+ dialog{padding:16px}#form>.row{bottom:-16px;margin:0 -16px -16px;padding:10px 16px}.btn{padding:9px 11px}
+ .log{left:12px;right:12px;bottom:calc(184px + env(safe-area-inset-bottom));font-size:13px;padding:10px 12px;max-width:none}
+ .pad{position:absolute;z-index:2;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+ .pad button{border:1px solid #888;background:#000;height:76px}
+ .pad button.on{background:#333}
+}
+@media(max-height:500px){
+ aside{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+ nav a{padding:10px}
+ dl{position:absolute;top:max(18px,calc(env(safe-area-inset-top) + 10px));left:50%;transform:translateX(-50%);display:flex;gap:6px;margin:0;font-size:12px;white-space:nowrap}
+ dd+dt{margin-left:10px}
+ dl :nth-child(n+7):nth-child(-n+10){display:none}
+ .head{top:58px;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
+ .log{left:max(12px,env(safe-area-inset-left));right:auto;width:31%;bottom:calc(74px + env(safe-area-inset-bottom));font-size:12px;max-height:calc(100dvh - 164px);overflow-y:auto}
+ .pad{grid-template-columns:repeat(8,1fr);left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));font-size:13px}
+ .pad button{height:52px}
+}
+@media(max-width:800px),(max-height:500px){
+ .hold .pad [data-k=w],.hold .pad [data-k=a],.hold .pad [data-k=s],.hold .pad [data-k=d]{display:none}
+ .hold .pad{left:calc(12px + 176px);grid-template-columns:1fr 1fr}
+ .hold .stick{display:block;position:absolute;z-index:2;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:160px;height:160px;border:1px solid #888;border-radius:50%;background:#000a;touch-action:none}
+ .stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border:1px solid #fff;border-radius:50%;background:#222;pointer-events:none}
+}
+@media(max-height:500px){
+ #map{top:88px;width:92px;height:92px}
+ .shot{top:186px;padding:3px}.shot img{width:84px}
+ .hold .stick{width:116px;height:116px;left:max(12px,env(safe-area-inset-left))}
+ .hold .pad{left:46%;grid-template-columns:repeat(4,1fr)}
+ .hold .log{left:calc(max(12px,env(safe-area-inset-left)) + 128px);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(44% - 128px)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <h1>Drive the rover</h1>
+ <nav aria-label="Site"><a href="../">&lt; aii3.org</a><a href="../#blog/52-rocker-rover">build log</a></nav>
+ <div class="keys" id="keys"></div>
+ <dl><dt>throttle</dt><dd id="thr"></dd><dt>battery</dt><dd id="bat"></dd><dt>driven</dt><dd id="dst"></dd><dt>slip</dt><dd id="slp"></dd><dt>tilt</dt><dd id="tlt"></dd><dt>watchdog</dt><dd id="dog"></dd></dl>
+ <div class="plate" aria-hidden="true"><span>ID:</span><b>1</b>aii3.org</div>
+</aside>
+<main id="view">
+ <canvas id="gl" role="img" aria-label="Wireframe rover on rough terrain. Drive with W, A, S and D."></canvas>
+ <pre id="txt" aria-hidden="true"></pre>
+ <canvas id="fx" class="over" aria-hidden="true" width="192" height="108" hidden></canvas>
+ <div id="names" aria-hidden="true"></div>
+ <canvas id="map" aria-hidden="true"></canvas>
+ <a id="shot" class="shot" download="aii3-rover.png" hidden><img alt="Your last photo">save photo</a>
+ <div class="head"><span id="cmd"></span><span id="nav"></span></div>
+ <div class="log" id="log" role="status"></div>
+ <div class="stick" id="stick" aria-hidden="true"><i></i></div>
+ <div class="pad" id="pad"></div>
+ <div class="fail" id="fail" hidden><p>This page needs WebGL 2, and this browser has it turned off.</p><a href="../#blog/52-rocker-rover">Read the rover build log instead</a></div>
+</main>
+</div>
+<dialog id="setup" aria-labelledby="setup-title">
+ <form method="dialog" id="form">
+  <h2 id="setup-title">Setup</h2>
+  <fieldset id="versions"><legend>rover</legend></fieldset>
+  <fieldset id="places"><legend>place</legend></fieldset>
+  <fieldset id="missions"><legend>mission</legend></fieldset>
+  <fieldset><legend>controls</legend>
+   <label><input type="checkbox" id="hold">hold to drive<small>drive while a key or the thumbstick is held. gamepads always work this way.</small></label>
+   <label><input type="checkbox" id="showmap">mini map</label>
+   <label><input type="checkbox" id="snd">sound</label>
+  </fieldset>
+  <fieldset><legend><label for="route" style="padding:0;border:0;background:none">route for the q key</label></legend>
+   <div><input type="text" id="route" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="route-help"><small id="route-help">any mix of w, a, s and d. it runs one command after another.</small></div>
+  </fieldset>
+  <fieldset><legend>right now</legend><div class="row" style="grid-column:1/-1"><button class="btn" type="button" data-do="x">exploded view</button><button class="btn" type="button" data-do="v">ascii view</button><button class="btn" type="button" data-do="f">flip upright</button></div></fieldset>
+  <div class="row"><button class="btn main" value="start">start</button><button class="btn" value="close" formnovalidate>keep driving</button></div>
+ </form>
+</dialog>
+<dialog id="finish" aria-labelledby="finish-title">
+ <h2 id="finish-title"></h2>
+ <canvas id="card" width="1200" height="630" role="img" aria-label="Shareable picture of your run"></canvas>
+ <dl id="stats"></dl>
+ <div class="row"><a class="btn main" id="buy" href="../#products/aii3-rover">get this rover</a><button class="btn" id="save">save picture</button><button class="btn" id="share" hidden>share</button><button class="btn" id="again">drive again</button><button class="btn" id="other">change setup</button></div>
+</dialog>
+<script src="drive.js"></script>
+</body>
+</html>
