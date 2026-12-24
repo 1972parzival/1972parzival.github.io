@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "./static/css/main.4f903714.css",
+    "main.css": "./static/css/main.2354917b.css",
     "main.js": "./static/js/main.bbbd8688.js",
     "static/css/57.e7943217.chunk.css": "./static/css/57.e7943217.chunk.css",
     "static/js/57.df4de6ac.chunk.js": "./static/js/57.df4de6ac.chunk.js",
@@ -21,7 +21,7 @@
     "static/media/ibm-plex-mono-latin-400-normal.woff2": "./static/media/ibm-plex-mono-latin-400-normal.631eb36b43205f2ad8a9.woff2",
     "static/media/ibm-plex-mono-latin-400-normal.woff": "./static/media/ibm-plex-mono-latin-400-normal.7128f5900503fecf2e22.woff",
     "index.html": "./index.html",
-    "main.4f903714.css.map": "./static/css/main.4f903714.css.map",
+    "main.2354917b.css.map": "./static/css/main.2354917b.css.map",
     "main.bbbd8688.js.map": "./static/js/main.bbbd8688.js.map",
     "57.e7943217.chunk.css.map": "./static/css/57.e7943217.chunk.css.map",
     "57.df4de6ac.chunk.js.map": "./static/js/57.df4de6ac.chunk.js.map",
@@ -32,7 +32,7 @@
     "201.0cdab854.chunk.js.map": "./static/js/201.0cdab854.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.4f903714.css",
+    "static/css/main.2354917b.css",
     "static/js/main.bbbd8688.js"
   ]
 }
