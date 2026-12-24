@@ -11,5 +11,95 @@
   },
   "analytics": "",
   "domain": "",
-  "currency": "NZD"
+  "currency": "NZD",
+  "menu": [
+    {
+      "id": "products",
+      "title": "",
+      "hidden": false
+    },
+    {
+      "id": "featured",
+      "title": "",
+      "hidden": false
+    },
+    {
+      "id": "projects",
+      "title": "",
+      "hidden": false
+    },
+    {
+      "id": "writing",
+      "title": "",
+      "hidden": false
+    },
+    {
+      "id": "drive",
+      "title": "",
+      "hidden": false
+    },
+    {
+      "id": "sims",
+      "title": "",
+      "hidden": false
+    }
+  ],
+  "featured": [
+    {
+      "slug": "43-the-extruder",
+      "type": "Blog",
+      "title": "",
+      "text": "A machine in progress that turns waste plastic back into 3D printer filament: melt it, press it into a line, cool it and wind it up.",
+      "photo": ""
+    },
+    {
+      "slug": "52-rocker-rover",
+      "type": "Product",
+      "title": "",
+      "text": "A six-wheel rover with the rocker-bogie suspension used by NASA.",
+      "photo": ""
+    },
+    {
+      "slug": "47-aquaphyto",
+      "type": "Product",
+      "title": "",
+      "text": "An automated algae bioreactor project, with its sensors and pump run from a website.",
+      "photo": ""
+    },
+    {
+      "slug": "0-home-reno",
+      "type": "Installation",
+      "title": "",
+      "text": "A new stone patio, a side garden and wooden steps, from the first weeds to the finished job.",
+      "photo": "assets/images/featured-home-reno.jpg"
+    },
+    {
+      "slug": "8-student-assist-p1",
+      "type": "Installation",
+      "title": "Student Assist",
+      "text": "A live class schedule for Minnetonka High School, built with classmates at the principal’s request.",
+      "photo": "assets/images/featured-student-assist.jpg"
+    },
+    {
+      "slug": "54-bubble-pump-turbine",
+      "type": "Blog",
+      "title": "",
+      "text": "Using heat and bubbles to lift water, then designing a turbine around it.",
+      "photo": "assets/images/featured-turbine.jpg"
+    },
+    {
+      "slug": "49-diy-piezoelectrics",
+      "type": "Blog",
+      "title": "",
+      "text": "Growing a crystal from kitchen ingredients that turns taps and sound into electricity.",
+      "photo": "assets/images/featured-crystal.jpg"
+    },
+    {
+      "slug": "40-can-crusher",
+      "type": "Blog",
+      "title": "",
+      "text": "A 3D-printed press that flattens soda cans, designed in OnShape and shared on Thingiverse.",
+      "photo": ""
+    }
+  ]
 }
