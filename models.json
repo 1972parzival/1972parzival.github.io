@@ -328,5 +328,15 @@
         "name": "0 directory",
         "file": "logo.obj",
         "site": "./blog/0 directory.html"
+    },
+    {
+        "name": "55 test",
+        "file": "logo.obj",
+        "site": "./blog/55 test.html",
+        "title": "test",
+        "tags": [
+            "test"
+        ],
+        "date": "2026-12-24"
     }
 ]

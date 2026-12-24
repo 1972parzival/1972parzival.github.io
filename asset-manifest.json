@@ -1,10 +1,10 @@
 {
   "files": {
     "main.css": "./static/css/main.5f52081b.css",
-    "main.js": "./static/js/main.abe33df9.js",
-    "static/css/758.0cf85ee1.chunk.css": "./static/css/758.0cf85ee1.chunk.css",
-    "static/js/758.f53ffbd9.chunk.js": "./static/js/758.f53ffbd9.chunk.js",
-    "static/js/361.93b10754.chunk.js": "./static/js/361.93b10754.chunk.js",
+    "main.js": "./static/js/main.59d79f55.js",
+    "static/css/118.74e00604.chunk.css": "./static/css/118.74e00604.chunk.css",
+    "static/js/118.6b81de9e.chunk.js": "./static/js/118.6b81de9e.chunk.js",
+    "static/js/201.0cdab854.chunk.js": "./static/js/201.0cdab854.chunk.js",
     "static/media/home-reno.jpg": "./static/media/home-reno.6dbfdb8f8108d02e561c.jpg",
     "static/media/archie.jpg": "./static/media/archie.5b7f4f1ae12163d4afc6.jpg",
     "static/media/crystal.jpg": "./static/media/crystal.e95a3c8ec4a049d566dd.jpg",
@@ -18,13 +18,13 @@
     "static/media/ibm-plex-mono-latin-400-normal.woff": "./static/media/ibm-plex-mono-latin-400-normal.7128f5900503fecf2e22.woff",
     "index.html": "./index.html",
     "main.5f52081b.css.map": "./static/css/main.5f52081b.css.map",
-    "main.abe33df9.js.map": "./static/js/main.abe33df9.js.map",
-    "758.0cf85ee1.chunk.css.map": "./static/css/758.0cf85ee1.chunk.css.map",
-    "758.f53ffbd9.chunk.js.map": "./static/js/758.f53ffbd9.chunk.js.map",
-    "361.93b10754.chunk.js.map": "./static/js/361.93b10754.chunk.js.map"
+    "main.59d79f55.js.map": "./static/js/main.59d79f55.js.map",
+    "118.74e00604.chunk.css.map": "./static/css/118.74e00604.chunk.css.map",
+    "118.6b81de9e.chunk.js.map": "./static/js/118.6b81de9e.chunk.js.map",
+    "201.0cdab854.chunk.js.map": "./static/js/201.0cdab854.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.5f52081b.css",
-    "static/js/main.abe33df9.js"
+    "static/js/main.59d79f55.js"
   ]
 }
