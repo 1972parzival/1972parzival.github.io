@@ -14,7 +14,9 @@
       .button,button{display:inline-block;font:inherit;padding:12px 20px;border:1px solid #fff;background:#fff;color:#000;text-decoration:none;cursor:pointer}
       .button:hover{background:#ff493d;border-color:#ff493d}
       :focus-visible{outline:2px solid #ff493d;outline-offset:3px}
-      details{margin-top:34px;border-top:1px solid #333;padding-top:18px}
+      h2{font:inherit;color:#fff;margin:26px 0 0}
+      details{margin-top:18px;border-top:1px solid #333;padding-top:18px}
+      details+p{margin-top:18px;border-top:1px solid #333;padding-top:18px}
       summary{cursor:pointer}ol{padding-left:22px}li{padding-left:6px;margin:12px 0}
       .line{display:flex;margin:10px 0}
       .line code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;padding:11px 13px;border:1px solid #444;border-right:0;background:#0b0b0b}
@@ -24,36 +26,85 @@
   <body>
     <a href="../">← Aii3</a>
     <h1>Admin</h1>
-    <p>The editor runs on your own Mac. This button finds your copy of the site, or downloads one, gets the latest changes and starts it.</p>
-    <a class="button" id="open" href="aii3-editor://open">Open the editor</a>
+    <p>The editor runs on your own computer. <span class="mac">This button finds your copy of the site, or downloads one, gets the latest changes and starts it.</span></p>
+    <p class="mac"><a class="button" id="open" href="aii3-editor://open">Open the editor</a></p>
     <p id="status" role="status"></p>
-    <details id="setup">
-      <summary>First time on this Mac?</summary>
+    <p id="phone" hidden>Open this page on a Mac, Windows or Linux computer to use the editor.</p>
+    <details id="mac">
+      <summary>First time on a Mac?</summary>
       <ol>
         <li>Open <strong>Terminal</strong>. Press Command and Space, type Terminal, then press Return.</li>
         <li>Paste this line and press Return.
-          <div class="line"><code id="command">bash -c "$(curl -fsSL https://aii3.org/admin/editor.sh)"</code><button id="copy">Copy</button></div></li>
+          <div class="line"><code id="command">bash -c "$(curl -fsSL https://aii3.org/admin/editor.sh)"</code><button>Copy</button></div></li>
         <li>The editor opens in your browser when it is ready. The first time takes a few minutes.</li>
       </ol>
-      <p>After that, use the button above. You need a GitHub account that Archie has given access to the project.</p>
+      <p>After that, use the button above.</p>
     </details>
-    <p id="other" hidden>The button works on a Mac. On other computers, run <code>npm run admin</code> in the project folder.</p>
+    <details id="windows">
+      <summary>Windows</summary>
+      <h2>The first time</h2>
+      <ol>
+        <li>Install <a href="https://git-scm.com/download/win">Git</a> and <a href="https://nodejs.org/en/download">Node.js 22 or newer</a>. The suggested options are fine.</li>
+        <li>Open <strong>Command Prompt</strong>. Press the Windows key, type cmd, then press Enter. PowerShell does not work for these steps.</li>
+        <li>Paste this line and press Enter. If a GitHub window opens, sign in. It takes a few minutes.
+          <div class="line"><code>cd /d "%USERPROFILE%" &amp;&amp; git clone -c core.autocrlf=false --filter=blob:none https://github.com/1972parzival/aii3-2.0.git Aii3 &amp;&amp; cd Aii3\aii3-main &amp;&amp; npm ci &amp;&amp; set "PUBLIC_URL=." &amp;&amp; npm run build &amp;&amp; npm run admin</code><button>Copy</button></div></li>
+        <li>Copy the private setup link from the window into your browser, then choose a password.</li>
+      </ol>
+      <h2>After that</h2>
+      <ol>
+        <li>Open Command Prompt, paste this line and press Enter.
+          <div class="line"><code>cd /d "%USERPROFILE%\Aii3\aii3-main" &amp;&amp; npm run admin</code><button>Copy</button></div></li>
+        <li>Open <a href="http://127.0.0.1:4195/admin">the editor</a>. Keep the window open while you edit.</li>
+      </ol>
+    </details>
+    <details id="linux">
+      <summary>Linux</summary>
+      <h2>The first time</h2>
+      <ol>
+        <li>Install <a href="https://nodejs.org/en/download">Node.js 22 or newer</a>.</li>
+        <li>Open a terminal and paste this line to install Git and sign in to GitHub. It is for Ubuntu and Debian. On other systems, install <code>git</code> and <code>gh</code> your usual way first.
+          <div class="line"><code>sudo apt install git gh &amp;&amp; gh auth login -h github.com -p https -w &amp;&amp; gh auth setup-git</code><button>Copy</button></div></li>
+        <li>Paste this line. It takes a few minutes.
+          <div class="line"><code>git clone --filter=blob:none https://github.com/1972parzival/aii3-2.0.git ~/Aii3 &amp;&amp; cd ~/Aii3/aii3-main &amp;&amp; npm ci &amp;&amp; PUBLIC_URL=. npm run build &amp;&amp; npm run admin</code><button>Copy</button></div></li>
+        <li>Open the private setup link that the terminal shows, then choose a password.</li>
+      </ol>
+      <h2>After that</h2>
+      <ol>
+        <li>Paste this line into a terminal.
+          <div class="line"><code>cd ~/Aii3/aii3-main &amp;&amp; npm run admin</code><button>Copy</button></div></li>
+        <li>Open <a href="http://127.0.0.1:4195/admin">the editor</a>. Keep the terminal open while you edit.</li>
+      </ol>
+    </details>
+    <p>You need a GitHub account that Archie has given access to the project. New versions of the editor appear in Publish.</p>
     <script>
       const find = id => document.getElementById(id);
-      find('other').hidden = /Mac/.test(navigator.platform) && !navigator.maxTouchPoints;
+      const system = /Win/.test(navigator.platform) ? 'windows' : /Linux/.test(navigator.platform) && !/Android/.test(navigator.userAgent) ? 'linux'
+        : /Mac/.test(navigator.platform) && !navigator.maxTouchPoints ? 'mac' : '';
+      find('phone').hidden = Boolean(system);
+      if (system !== 'mac') {
+        for (const part of document.querySelectorAll('.mac')) part.hidden = true;
+        if (system) {
+          find(system).open = true;
+          find('status').after(find(system));
+        }
+      }
       find('open').addEventListener('click', () => {
         find('status').textContent = 'If your browser asks, allow it to open Aii3 Editor. If nothing happens, set up this Mac with the steps below.';
         // A Mac that has the app opens it straight away and this page loses focus.
-        setTimeout(() => { if (document.hasFocus()) find('setup').open = true; }, 2500);
+        setTimeout(() => { if (document.hasFocus()) find('mac').open = true; }, 2500);
       });
-      find('copy').addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(find('command').textContent);
-          find('copy').textContent = 'Copied';
-        } catch {
-          getSelection().selectAllChildren(find('command'));
-        }
-      });
+      for (const line of document.querySelectorAll('.line')) {
+        const [command, copy] = line.children;
+        copy.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(command.textContent);
+            copy.textContent = 'Copied';
+            setTimeout(() => { copy.textContent = 'Copy'; }, 2500);
+          } catch {
+            getSelection().selectAllChildren(command);
+          }
+        });
+      }
     </script>
   </body>
 </html>
