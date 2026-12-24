@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <style>body{color:white;background:transparent;font:16px system-ui}</style>
+</head>
+<body>
+<script>
+  // Only accept a single message inside the opaque-origin, sandboxed frame.
+  addEventListener('message', event => {
+    if (window === parent || event.source !== parent || self.origin !== 'null' || typeof event.data?.snippet !== 'string') return;
+    const template = document.createElement('template');
+    template.innerHTML = event.data.snippet;
+    document.body.append(template.content);
+    for (const old of document.querySelectorAll('script:not(:first-child)')) {
+      const script = document.createElement('script');
+      script.textContent = old.textContent;
+      old.replaceWith(script);
+    }
+  }, { once: true });
+</script>
+</body>
+</html>

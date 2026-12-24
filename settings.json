@@ -1,0 +1,15 @@
+{
+  "theme": {
+    "preset": "aii3",
+    "accent": "#ff493d",
+    "background": "#000000",
+    "text": "#f6f5f4",
+    "heading": "barlow",
+    "body": "barlow",
+    "logo": "",
+    "font": ""
+  },
+  "analytics": "",
+  "domain": "",
+  "currency": "NZD"
+}

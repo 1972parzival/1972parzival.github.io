@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Aii3 — Admin</title>
+    <style>
+      body{background:#000;color:white;font:15px/1.65 monospace;margin:15vh auto;padding:24px;max-width:540px}
+      h1{font:500 clamp(54px,10vw,90px)/1 sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin:35px 0}
+      h1:after{content:"_";color:#ff493d}p{color:#bbb}a,code{color:white}
+    </style>
+  </head>
+  <body>
+    <a href="../">← Aii3</a>
+    <h1>Admin</h1>
+    <p>This copy of the site is read-only. To edit it, run <code>npm run admin</code> from the built site’s project folder and open the address printed in the terminal.</p>
+    <a href="http://127.0.0.1:4195/admin" id="local" hidden>Open the local editor ↗</a>
+    <script>
+      if (['127.0.0.1', 'localhost'].includes(location.hostname)) document.getElementById('local').hidden = false;
+    </script>
+  </body>
+</html>

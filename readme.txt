@@ -5,7 +5,19 @@ in the separate aii3-2.0/aii3-main checkout. Each repository has its own
 Git status. The site runs at the domain root and uses hash links so refreshing
 a product or article works on static hosting.
 
-Local preview
+Password-protected editor
+
+    cd aii3-2.0/aii3-main
+    PUBLIC_URL=. npm run build
+    npm run admin -- --open
+
+The first run opens a private link in Brave to set the password. After setup,
+open http://127.0.0.1:4195/admin to edit pages, build logs and products.
+The matching site runs at http://127.0.0.1:4195/. Saved edits apply there
+immediately. GitHub Pages serves a static copy. See aii3-2.0/aii3-main/README.md
+for hosting, password reset and publishing instructions.
+
+Static preview
 
 From this directory, run the following command and open http://127.0.0.1:4193/
 
@@ -30,7 +42,8 @@ Run the remaining commands below from aii3-2.0/aii3-main.
 
 About Us
 
-Edit Archie's introduction, contact links and selected work in src/About.js.
+Edit the team introduction through Pages in /admin or in public/home.json.
+Contact links and the selected rover are in src/About.js.
 The square portrait is src/archie.jpg. The browser turns it into text using
 src/Portrait.js. Choose Photo to see the original or archie.txt to download
 the ASCII portrait.
@@ -90,11 +103,12 @@ add the YouTube ID to portraitVideos in src/Article.js.
 Build and update the local Pages checkout
 
     CI=true npm test -- --watchAll=false --runInBand
-    CI=true npm run build
-    node scripts/copy-pages.mjs ../..
+    npm run test:admin
+    PUBLIC_URL=. CI=true npm run build
+    node scripts/copy-pages.mjs ../.. --with-content
 
-The last command refreshes the Pages app, catalogue, model index and wireframe
-previews. It leaves the Pages checkout's blog, original CAD files, drive folder,
-CNAME and other assets in place. Copy any new or changed blog files and media
-to the corresponding Pages paths before running it. No command above publishes
+The last command updates the Pages app, homepage text, catalogue, index,
+wireframes, rover game, new uploads and article files. Check the Pages checkout
+for independent edits first. The --with-content flag can overwrite articles.
+Leave it out to keep existing blog HTML untouched. No command above publishes
 or pushes either checkout.
