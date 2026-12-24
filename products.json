@@ -13,7 +13,13 @@
           "Suspension": "Rocker-bogie",
           "Drive": "Worm gears",
           "Camera": "Wi-Fi"
-        }
+        },
+        "photos": [
+          "assets/images/screen-shot-2026-09-05-at-4.33.04-pm.png",
+          "assets/images/screen-shot-2026-09-05-at-4.10.40-pm.png",
+          "assets/images/screen-shot-2026-09-05-at-4.10.57-pm.png",
+          "assets/images/screen-shot-2026-09-06-at-1.20.35-am.png"
+        ]
       }
     ]
   },
@@ -49,7 +55,12 @@
           "Mount": "Bolted holder",
           "Actuation": "Hand trigger",
           "Construction": "3D printed"
-        }
+        },
+        "photos": [
+          "assets/images/img-9-1076x717.jpg",
+          "assets/images/img-8-1076x717.jpg",
+          "assets/images/img-168-1076x717.jpg"
+        ]
       },
       {
         "id": "04",
@@ -62,7 +73,13 @@
           "Shaft": "Hex",
           "Bit retention": "Neodymium magnet",
           "Handle": "3D printed"
-        }
+        },
+        "photos": [
+          "assets/images/img-455-1900x1267.jpg",
+          "assets/images/img-462-1900x1067.jpg",
+          "assets/images/img-456-1900x1267.jpg",
+          "assets/images/img-463-1900x1067.jpg"
+        ]
       }
     ]
   }

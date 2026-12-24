@@ -2,332 +2,731 @@
     {
         "name": "0 about us",
         "file": "logo.obj",
-        "site": "./blog/0 About us.html"
+        "site": "./blog/0 About us.html",
+        "summary": "How to contact Aii3: email, phone and working hours."
     },
     {
         "name": "0 childhood work",
         "file": "childhood_work.obj",
-        "site": "./blog/0 childhood work.html"
+        "site": "./blog/0 childhood work.html",
+        "tags": [
+            "electronics",
+            "software"
+        ],
+        "cover": "assets/images/matchbox2-960x720.jpg",
+        "summary": "Projects from before the age of 14: a matchbox machine that learns tic-tac-toe, an Arduino fish feeder and an LED hat."
     },
     {
         "name": "0 home reno",
         "file": "home_reno.obj",
-        "site": "./blog/0 Home reno.html"
+        "site": "./blog/0 Home reno.html",
+        "tags": [
+            "home"
+        ],
+        "cover": "assets/images/img-6490-1900x1267.jpg",
+        "summary": "A new stone patio, a side garden and wooden steps, from the first weeds to the finished job."
     },
     {
         "name": "0 notes",
         "file": "notes.obj",
-        "site": "./blog/0 notes.html"
+        "site": "./blog/0 notes.html",
+        "tags": [
+            "ideas"
+        ],
+        "cover": "assets/images/d1-1836x980.jpg",
+        "summary": "Random notes and ideas from the notebooks. Some are unfinished, and some probably don’t work."
     },
     {
         "name": "0 papers",
         "file": "papers.obj",
-        "site": "./blog/0 papers.html"
+        "site": "./blog/0 papers.html",
+        "tags": [
+            "writing"
+        ],
+        "summary": "Papers and essays to download as PDFs, on subjects from affordable housing to GPS and industrial robots.",
+        "cover": "assets/images/policies-us-cities-should-consider-implementing-that-aid-in-affordable-housing-page-1-1900x2459.jpg"
     },
     {
         "name": "0 photography",
         "file": "photography.obj",
-        "site": "./blog/0 photography.html"
+        "site": "./blog/0 photography.html",
+        "cover": "assets/images/received-5178894328820033-960x720.jpg",
+        "summary": "Example photography: sunsets, wide skies and night scenes."
     },
     {
         "name": "1 dc motor control",
         "file": "logo.obj",
-        "site": "./blog/1 DC motor control.html"
+        "site": "./blog/1 DC motor control.html",
+        "tags": [
+            "electronics",
+            "motors"
+        ],
+        "cover": "assets/images/snapchat-440887616-720x1280.jpeg",
+        "summary": "Controlling DC motors with an Arduino, with the circuit planned and tested in TinkerCAD first."
     },
     {
         "name": "2 gps system",
         "file": "logo.obj",
-        "site": "./blog/2 GPS system.html"
+        "site": "./blog/2 GPS system.html",
+        "tags": [
+            "electronics"
+        ],
+        "cover": "assets/images/img-8248-5184x3456.jpg",
+        "summary": "An Arduino reads its position from a BN-880 GPS module and shows it on a small OLED display."
     },
     {
         "name": "3 ir device",
         "file": "logo.obj",
-        "site": "./blog/3 IR Device.html"
+        "site": "./blog/3 IR Device.html",
+        "tags": [
+            "electronics"
+        ],
+        "cover": "assets/images/untitled-1076x895.jpg",
+        "summary": "An Arduino receives signals from an infrared remote, with the code explained step by step."
     },
     {
         "name": "4 ffmpeg website presentation",
         "file": "logo.obj",
-        "site": "./blog/4 FFMPEG website presentation.html"
+        "site": "./blog/4 FFMPEG website presentation.html",
+        "tags": [
+            "software",
+            "writing"
+        ],
+        "cover": "assets/images/haddley-video-upload-1-1836x1033.png",
+        "summary": "Slides about a website that stores uploaded videos and uses FFmpeg to convert and filter them."
     },
     {
         "name": "5 irrc",
         "file": "logo.obj",
-        "site": "./blog/5 IRRC.html"
+        "site": "./blog/5 IRRC.html",
+        "tags": [
+            "electronics",
+            "robotics",
+            "3d printing",
+            "motors"
+        ],
+        "cover": "assets/images/img-9754-1076x717.jpg",
+        "summary": "An infrared remote-controlled car with printed parts, an Arduino Uno and an L293D motor driver."
     },
     {
         "name": "6 3d modeling",
         "file": "logo.obj",
-        "site": "./blog/6 3d modeling.html"
+        "site": "./blog/6 3d modeling.html",
+        "tags": [
+            "3d printing",
+            "cad"
+        ],
+        "cover": "assets/images/img-9978-1108x739.jpg",
+        "summary": "A first 3D model, made by following a video guide and then printed on a Bambu Lab P1P."
     },
     {
         "name": "7 spray assist",
         "file": "sprayassist.obj",
-        "site": "./blog/7 Spray assist.html"
+        "site": "./blog/7 Spray assist.html",
+        "tags": [
+            "3d printing",
+            "tools",
+            "cad"
+        ],
+        "cover": "assets/images/img-9-1076x717.jpg",
+        "summary": "A printed grip that holds a spray can for consistent coats and easy shaking, through every version of the design."
     },
     {
         "name": "8 student assist p1",
         "file": "logo.obj",
-        "site": "./blog/8 Student assist p1.html"
+        "site": "./blog/8 Student assist p1.html",
+        "tags": [
+            "software"
+        ],
+        "date": "2023-12-01",
+        "cover": "assets/images/switcher-765x569.jpg",
+        "summary": "A live class schedule website for Minnetonka High School, built with a classmate at the principal’s request."
     },
     {
         "name": "9 ultrasonic sensor case",
         "file": "logo.obj",
-        "site": "./blog/9 Ultrasonic sensor case.html"
+        "site": "./blog/9 Ultrasonic sensor case.html",
+        "tags": [
+            "3d printing",
+            "electronics"
+        ],
+        "cover": "assets/images/img-100-1076x717.jpg",
+        "summary": "A printed case for the HC-SR04 ultrasonic sensor, redrawn after a public model turned out to be 1–4 mm off."
     },
     {
         "name": "10 mini lightbox",
         "file": "lightbox.obj",
-        "site": "./blog/10 Mini lightbox.html"
+        "site": "./blog/10 Mini lightbox.html",
+        "tags": [
+            "3d printing",
+            "tools"
+        ],
+        "cover": "assets/images/img-105-1076x717.jpg",
+        "summary": "A small lightbox made from a $4 LED light and white filament, for photographing prints and other small items."
     },
     {
         "name": "11 parking project",
         "file": "logo.obj",
-        "site": "./blog/11 Parking project.html"
+        "site": "./blog/11 Parking project.html",
+        "tags": [
+            "electronics",
+            "software"
+        ],
+        "summary": "A parking lot system for a college project at Murray State, so students can check for free spaces on a website.",
+        "cover": "assets/images/blank-diagram-1076x598.png"
     },
     {
         "name": "12 electrolysis",
         "file": "logo.obj",
-        "site": "./blog/12 Electrolysis.html"
+        "site": "./blog/12 Electrolysis.html",
+        "tags": [
+            "chemistry",
+            "energy"
+        ],
+        "cover": "assets/images/img-9965-1076x717.jpg",
+        "summary": "Using electricity to split water into hydrogen and oxygen, as a possible fuel source."
     },
     {
         "name": "13 bike bag",
         "file": "bikebag.obj",
-        "site": "./blog/13 bike bag.html"
+        "site": "./blog/13 bike bag.html",
+        "tags": [
+            "3d printing",
+            "cad"
+        ],
+        "date": "2024-09-16",
+        "cover": "assets/images/img-20240921.jpg",
+        "summary": "A printed rack that goes over the back wheel of an electric bike to carry a bag of textbooks."
     },
     {
         "name": "14 3d printed screw driver",
         "file": "screwdriver.obj",
-        "site": "./blog/14 3D Printed Screw Driver.html"
+        "site": "./blog/14 3D Printed Screw Driver.html",
+        "tags": [
+            "3d printing",
+            "tools",
+            "cad"
+        ],
+        "cover": "assets/images/img-462-1900x1067.jpg",
+        "summary": "A 3D-printed screwdriver that stores its bits with magnets. Total cost: $1.04."
     },
     {
         "name": "15 3d printed shoe",
         "file": "logo.obj",
-        "site": "./blog/15 3D Printed Shoe.html"
+        "site": "./blog/15 3D Printed Shoe.html",
+        "tags": [
+            "3d printing"
+        ],
+        "cover": "assets/images/img-350-1076x717.jpg",
+        "summary": "A shoe made entirely on a 3D printer, with a stiff PLA base and a flexible TPU cover."
     },
     {
         "name": "16 electroplating p1",
         "file": "logo.obj",
-        "site": "./blog/16 Electroplating p1.html"
+        "site": "./blog/16 Electroplating p1.html",
+        "tags": [
+            "chemistry"
+        ],
+        "cover": "assets/images/img-361-1076x807.jpg",
+        "summary": "A first try at copper plating a steel baking tray, using a coil of copper tubing and a power supply."
     },
     {
         "name": "17 electroplating p2",
         "file": "logo.obj",
-        "site": "./blog/17 Electroplating p2.html"
+        "site": "./blog/17 Electroplating p2.html",
+        "tags": [
+            "chemistry"
+        ],
+        "cover": "assets/images/img-377-1076x717.jpg",
+        "summary": "Copper plating again, this time with a proper copper sulfate solution and a better copper source."
     },
     {
         "name": "18 biodegradable plastic p1",
         "file": "logo.obj",
-        "site": "./blog/18 Biodegradable Plastic p1.html"
+        "site": "./blog/18 Biodegradable Plastic p1.html",
+        "tags": [
+            "chemistry",
+            "bioplastic"
+        ],
+        "cover": "assets/images/img-433-1076x717.jpg",
+        "summary": "Trying to turn corn on the cob into plastic, starting with a knife and a blender."
     },
     {
         "name": "19 biodegradable plastic p2",
         "file": "logo.obj",
-        "site": "./blog/19 Biodegradable Plastic p2.html"
+        "site": "./blog/19 Biodegradable Plastic p2.html",
+        "tags": [
+            "chemistry",
+            "bioplastic"
+        ],
+        "cover": "assets/images/img-494-1076x717.jpg",
+        "summary": "A second try at corn plastic, starting with a cob cooked in the oven. This time it’s crispy and burnt."
     },
     {
         "name": "20 caffeine distill",
         "file": "logo.obj",
-        "site": "./blog/20 Caffeine distill.html"
+        "site": "./blog/20 Caffeine distill.html",
+        "tags": [
+            "chemistry"
+        ],
+        "cover": "assets/images/img-586-1076x717.jpg",
+        "summary": "Getting caffeine out of black tea in ten steps, with photos of each one."
     },
     {
         "name": "21 biodegradable plastic p3",
         "file": "logo.obj",
-        "site": "./blog/21 Biodegradable Plastic p3.html"
+        "site": "./blog/21 Biodegradable Plastic p3.html",
+        "tags": [
+            "chemistry",
+            "bioplastic"
+        ],
+        "cover": "assets/images/img-508-1076x717.jpg",
+        "summary": "The bioplastic experiment again, with cornstarch from the culinary classroom instead of whole corn."
     },
     {
         "name": "22 tpu gearbelt",
         "file": "tpu_belt.obj",
-        "site": "./blog/22 tpu gearbelt.html"
+        "site": "./blog/22 tpu gearbelt.html",
+        "tags": [
+            "3d printing",
+            "motors"
+        ],
+        "cover": "assets/images/img-572-1076x604.jpg",
+        "summary": "Testing whether a flexible belt printed in TPU can stand up to the force and heat of a spinning motor."
     },
     {
         "name": "23 biodegradable plastic p4",
         "file": "logo.obj",
-        "site": "./blog/23 Biodegradable Plastic p4.html"
+        "site": "./blog/23 Biodegradable Plastic p4.html",
+        "tags": [
+            "chemistry",
+            "bioplastic"
+        ],
+        "cover": "assets/images/img-633-1076x717.jpg",
+        "summary": "The best bioplastic so far, made from water, starch, vinegar and glycerin. Includes the ratios and steps."
     },
     {
         "name": "24 biodegradable plastic p5",
         "file": "logo.obj",
-        "site": "./blog/24 Biodegradable Plastic p5.html"
+        "site": "./blog/24 Biodegradable Plastic p5.html",
+        "tags": [
+            "chemistry",
+            "bioplastic"
+        ],
+        "date": "2024-05-08",
+        "cover": "assets/images/img-718.jpg",
+        "summary": "Bioplastic samples compared under a microscope after three weeks, to see which is closest to normal plastic."
     },
     {
         "name": "25 student assist p2",
         "file": "logo.obj",
-        "site": "./blog/25 Student assist p2.html"
+        "site": "./blog/25 Student assist p2.html",
+        "tags": [
+            "software"
+        ],
+        "date": "2024-09-03",
+        "cover": "assets/images/sign.jpg",
+        "summary": "Student Assist grows into a site with several pages and a course planner, from paper sketches to a demo."
     },
     {
         "name": "26 ollama p1",
         "file": "logo.obj",
-        "site": "./blog/26 Ollama p1.html"
+        "site": "./blog/26 Ollama p1.html",
+        "tags": [
+            "software"
+        ],
+        "summary": "How to set up Ollama and run language models on your own Windows computer, with a shortcut to open it.",
+        "cover": "assets/images/ollama.jpg"
     },
     {
         "name": "27 spray logo",
         "file": "spraylogo.obj",
-        "site": "./blog/27 Spray logo.html"
+        "site": "./blog/27 Spray logo.html",
+        "tags": [
+            "3d printing"
+        ],
+        "date": "2024-05-26",
+        "cover": "assets/images/441460756-1225749865077243-3657154745397593627-n.jpg",
+        "summary": "The Aii3 logo spray-painted on poster board, using stencils that were modeled and printed to fit."
     },
     {
         "name": "28 lora system",
         "file": "logo.obj",
-        "site": "./blog/28 LoRa system.html"
+        "site": "./blog/28 LoRa system.html",
+        "tags": [
+            "electronics"
+        ],
+        "date": "2024-05-21",
+        "cover": "assets/images/img-787.jpg",
+        "summary": "Two Arduino boards talk to each other over LoRa radio, with a beep for each signal sent and a chime when it arrives."
     },
     {
         "name": "29 diy air containers",
         "file": "logo.obj",
-        "site": "./blog/29 DIY air containers.html"
+        "site": "./blog/29 DIY air containers.html",
+        "tags": [
+            "3d printing",
+            "pressure"
+        ],
+        "date": "2024-05-28",
+        "cover": "assets/images/img-802.jpg",
+        "summary": "Turning two plastic bottles into containers that hold pressure, tested to about 10 PSI."
     },
     {
         "name": "30 electroplating p3",
         "file": "logo.obj",
-        "site": "./blog/30 Electroplating p3.html"
+        "site": "./blog/30 Electroplating p3.html",
+        "tags": [
+            "chemistry",
+            "3d printing"
+        ],
+        "date": "2024-05-26",
+        "cover": "assets/images/img-817.jpg",
+        "summary": "Testing whether copper can be plated onto conductive 3D printer filament."
     },
     {
         "name": "31 air cap",
         "file": "logo.obj",
-        "site": "./blog/31 Air cap.html"
+        "site": "./blog/31 Air cap.html",
+        "tags": [
+            "3d printing",
+            "pressure",
+            "cad"
+        ],
+        "date": "2024-06-26",
+        "cover": "assets/images/img-826.jpeg",
+        "summary": "A printed bottle cap that lets air in and out, following on from the DIY pressure containers."
     },
     {
         "name": "32 refridge system",
         "file": "logo.obj",
-        "site": "./blog/32 refridge system.html"
+        "site": "./blog/32 refridge system.html",
+        "tags": [
+            "energy",
+            "3d printing"
+        ],
+        "date": "2024-06-30",
+        "cover": "assets/images/img-1671.jpg",
+        "summary": "A small homemade refrigeration loop, with an explanation of how vapor-compression cooling works."
     },
     {
         "name": "33 aii3",
         "file": "logo.obj",
-        "site": "./blog/33 AII3.html"
+        "site": "./blog/33 AII3.html",
+        "tags": [
+            "software"
+        ],
+        "date": "2024-06-23",
+        "summary": "Planning a proper website for Aii3 with a terminal look, without relying on a website builder.",
+        "cover": "assets/images/screen-shot-2024-06-23-at-7.38.21-pm.png"
     },
     {
         "name": "34 site hosting",
         "file": "logo.obj",
-        "site": "./blog/34 Site hosting.html"
+        "site": "./blog/34 Site hosting.html",
+        "tags": [
+            "software",
+            "writing"
+        ],
+        "date": "2024-06-25",
+        "summary": "How Parz.wiki is made and hosted for free, and how to set up your own blog the same way.",
+        "cover": "assets/images/screen-shot-2024-06-25-at-12.20.53-pm.png"
     },
     {
         "name": "35 opensauce 2024",
         "file": "logo.obj",
-        "site": "./blog/35 opensauce 2024.html"
+        "site": "./blog/35 opensauce 2024.html",
+        "tags": [
+            "events",
+            "robotics"
+        ],
+        "date": "2024-06-26",
+        "cover": "assets/images/screen-shot-2024-06-26-at-9.59.36-pm.png",
+        "summary": "The coolest things at OpenSauce 2024, from self-driving taxis to an all-metal hand that needs no charging."
     },
     {
         "name": "36 belt sander",
         "file": "logo.obj",
-        "site": "./blog/36 belt sander.html"
+        "site": "./blog/36 belt sander.html",
+        "tags": [
+            "3d printing",
+            "tools",
+            "motors"
+        ],
+        "date": "2024-07-11",
+        "cover": "assets/images/img-1566.jpg",
+        "summary": "A 3D-printed belt sander that builds on the TPU belt, and what went wrong with each version."
     },
     {
         "name": "37 diy cologne",
         "file": "logo.obj",
-        "site": "./blog/37 DIY cologne.html"
+        "site": "./blog/37 DIY cologne.html",
+        "tags": [
+            "chemistry"
+        ],
+        "date": "2024-06-27",
+        "cover": "assets/images/img-1583.jpg",
+        "summary": "Making perfume at home from fresh flowers, following an experiment in an old chemistry book."
     },
     {
         "name": "38 biodegradable plastic p6",
         "file": "logo.obj",
-        "site": "./blog/38 Biodegradable Plastic p6.html"
+        "site": "./blog/38 Biodegradable Plastic p6.html",
+        "tags": [
+            "chemistry",
+            "bioplastic"
+        ],
+        "date": "2024-07-02",
+        "cover": "assets/images/img-1683.jpg",
+        "summary": "Making bioplastic from scratch, including the sodium hydroxide and glycerol that go into it."
     },
     {
         "name": "39 diy dc motor",
         "file": "logo.obj",
-        "site": "./blog/39 DIY DC motor.html"
+        "site": "./blog/39 DIY DC motor.html",
+        "tags": [
+            "electronics",
+            "motors"
+        ],
+        "date": "2024-07-16",
+        "cover": "assets/images/gsg-k5pwgaa9sge.jpeg",
+        "summary": "Building a basic DC motor from a coil of wire, and the principles that make it spin."
     },
     {
         "name": "40 can crusher",
         "file": "cancrusher.obj",
-        "site": "./blog/40 Can crusher.html"
+        "site": "./blog/40 Can crusher.html",
+        "tags": [
+            "3d printing",
+            "tools",
+            "cad"
+        ],
+        "date": "2024-07-24",
+        "cover": "assets/images/img-1770.jpg",
+        "summary": "A 3D-printed press that flattens soda cans, designed in OnShape and shared on Thingiverse."
     },
     {
         "name": "41 ethanol distill",
         "file": "logo.obj",
-        "site": "./blog/41 Ethanol distill.html"
+        "site": "./blog/41 Ethanol distill.html",
+        "tags": [
+            "chemistry"
+        ],
+        "summary": "Distilling ethanol to learn how to use new distillation equipment, shown in one full video."
     },
     {
         "name": "42 soap production",
         "file": "logo.obj",
-        "site": "./blog/42 Soap production.html"
+        "site": "./blog/42 Soap production.html",
+        "tags": [
+            "chemistry"
+        ],
+        "date": "2024-09-14",
+        "cover": "assets/images/img-2326.jpg",
+        "summary": "Making soap at home, from a store kit to a printed mold, and working out that each bar costs about $0.42."
     },
     {
         "name": "43 the extruder",
         "file": "extruder.obj",
-        "site": "./blog/43 The Extruder.html"
+        "site": "./blog/43 The Extruder.html",
+        "tags": [
+            "3d printing",
+            "robotics",
+            "cad"
+        ],
+        "date": "2024-10-07",
+        "cover": "assets/images/img-2279.jpg",
+        "summary": "A machine in progress that turns waste plastic back into 3D printer filament: melt it, press it into a line, cool it and wind it up."
     },
     {
         "name": "44 ris",
         "file": "RIS.obj",
-        "site": "./blog/44 RIS.html"
+        "site": "./blog/44 RIS.html",
+        "tags": [
+            "3d printing",
+            "motors"
+        ],
+        "date": "2024-09-28",
+        "cover": "assets/images/img-2282.jpg",
+        "summary": "A rapid ignition system with printed gears, a small motor and a piezo igniter, for lighters or hobby rockets."
     },
     {
         "name": "45 smoke box",
         "file": "logo.obj",
-        "site": "./blog/45 smoke box.html"
+        "site": "./blog/45 smoke box.html",
+        "tags": [
+            "3d printing",
+            "cad"
+        ],
+        "date": "2024-10-15",
+        "cover": "assets/images/img-2313.jpg",
+        "summary": "A print-in-place box for a lighter and cigarettes, with a tighter hinge, a latch and better water resistance."
     },
     {
         "name": "46 boardpack",
         "file": "logo.obj",
-        "site": "./blog/46 boardpack.html"
+        "site": "./blog/46 boardpack.html",
+        "tags": [
+            "cad"
+        ],
+        "cover": "assets/images/img-130.jpeg",
+        "summary": "A fun mix of urban mobility and modern tech, with the first notebook sketches and a latch mechanism."
     },
     {
         "name": "47 aquaphyto",
         "file": "aquaphyto.obj",
-        "site": "./blog/47 AquaPhyto.html"
+        "site": "./blog/47 AquaPhyto.html",
+        "tags": [
+            "robotics",
+            "biology",
+            "3d printing",
+            "cad"
+        ],
+        "date": "2025-01-16",
+        "cover": "assets/images/screen-shot-2025-01-16-at-2.02.28-pm.png",
+        "summary": "An automated algae bioreactor that measures its own nutrients, temperature and pH, and runs from a website."
     },
     {
         "name": "48 sulfuric acid",
         "file": "logo.obj",
-        "site": "./blog/48 Sulfuric Acid.html"
+        "site": "./blog/48 Sulfuric Acid.html",
+        "tags": [
+            "chemistry"
+        ],
+        "date": "2025-02-06",
+        "cover": "assets/images/screen-shot-2025-02-06-at-11.28.09-am.png",
+        "summary": "Using electricity to turn Epsom salt into sulfuric acid, with a homemade lead-acid battery in mind."
     },
     {
         "name": "49 diy piezoelectrics",
         "file": "logo.obj",
-        "site": "./blog/49 DIY Piezoelectrics.html"
+        "site": "./blog/49 DIY Piezoelectrics.html",
+        "tags": [
+            "chemistry",
+            "electronics"
+        ],
+        "date": "2025-03-07",
+        "cover": "assets/images/snapchat-1677396004.jpeg",
+        "summary": "Growing a crystal from kitchen ingredients that turns taps and sound into electricity."
     },
     {
         "name": "50 hydroxic c02 capture",
         "file": "logo.obj",
-        "site": "./blog/50 Hydroxic C02 capture.html"
+        "site": "./blog/50 Hydroxic C02 capture.html",
+        "tags": [
+            "chemistry",
+            "energy"
+        ],
+        "cover": "assets/images/img-272.jpg",
+        "summary": "Capturing CO₂ with sodium hydroxide, and working out what it would cost to take a ton of it from the air."
     },
     {
         "name": "51 methane digestor",
         "file": "logo.obj",
-        "site": "./blog/51 Methane digestor.html"
+        "site": "./blog/51 Methane digestor.html",
+        "tags": [
+            "energy",
+            "chemistry",
+            "biology"
+        ],
+        "date": "2026-08-02",
+        "cover": "assets/images/snapchat-253844197.jpeg",
+        "summary": "Using bacteria to turn organic waste into methane that can be burned as fuel."
     },
     {
         "name": "52 rocker rover",
         "file": "rover.stl",
-        "site": "./blog/52 Rocker rover.html"
+        "site": "./blog/52 Rocker rover.html",
+        "tags": [
+            "robotics",
+            "3d printing",
+            "electronics",
+            "motors",
+            "cad"
+        ],
+        "date": "2026-08-09",
+        "cover": "assets/images/screen-shot-2026-09-05-at-4.33.04-pm.png",
+        "summary": "A 3D-printed six-wheel rover with worm-gear drive and the rocker-bogie suspension used by NASA."
     },
     {
         "name": "53 phase change materials",
         "file": "logo.obj",
-        "site": "./blog/53 phase change materials.html"
+        "site": "./blog/53 phase change materials.html",
+        "tags": [
+            "energy",
+            "chemistry"
+        ],
+        "date": "2026-08-11",
+        "cover": "assets/images/screen-shot-2026-08-11-at-3.55.10-pm-1.png",
+        "summary": "Storing heat in materials as they melt and set again, with test results against plain water."
     },
     {
         "name": "54 bubble pump turbine",
         "file": "logo.obj",
-        "site": "./blog/54 bubble pump turbine.html"
+        "site": "./blog/54 bubble pump turbine.html",
+        "tags": [
+            "energy",
+            "3d printing",
+            "cad"
+        ],
+        "date": "2026-08-12",
+        "cover": "assets/images/img-20260815-104633275-hdr.jpg",
+        "summary": "Using heat and bubbles to lift water, then designing a turbine around it."
     },
     {
         "name": "99 sim energy flow",
         "file": "logo.obj",
-        "site": "./blog/99 SIM energy flow.html"
+        "site": "./blog/99 SIM energy flow.html",
+        "tags": [
+            "energy",
+            "simulation"
+        ],
+        "summary": "Build an energy system from blocks in your browser and see how much energy is lost along the way."
     },
     {
         "name": "99 sim engine compare",
         "file": "logo.obj",
-        "site": "./blog/99 SIM engine compare.html"
+        "site": "./blog/99 SIM engine compare.html",
+        "tags": [
+            "energy",
+            "simulation"
+        ],
+        "summary": "Graph two engines by efficiency, energy density and mass, and find where one overtakes the other."
     },
     {
         "name": "99 sim pdf Read",
         "file": "logo.obj",
-        "site": "./blog/99 SIM pdf_read.html"
+        "site": "./blog/99 SIM pdf_read.html",
+        "tags": [
+            "software"
+        ],
+        "summary": "Upload a PDF and have it read aloud in your browser, with each word highlighted as it is spoken."
     },
     {
         "name": "99 sim sterling",
         "file": "logo.obj",
-        "site": "./blog/99 SIM Sterling.html"
+        "site": "./blog/99 SIM Sterling.html",
+        "tags": [
+            "energy",
+            "simulation"
+        ],
+        "summary": "Change the temperatures, speed and size of a Stirling engine and see its power and efficiency."
     },
     {
         "name": "99 sim lazers",
         "file": "logo.obj",
-        "site": "./blog/99 SIM lazers.html"
+        "site": "./blog/99 SIM lazers.html",
+        "tags": [
+            "simulation"
+        ],
+        "summary": "Place lasers and mirrors on a virtual bench and watch the beams bounce in real time."
     },
     {
         "name": "0 directory",
         "file": "logo.obj",
-        "site": "./blog/0 directory.html"
+        "site": "./blog/0 directory.html",
+        "summary": "An index of the earlier Aii3 projects, with links to each one.",
+        "cover": "assets/images/img-6791-1836x1224.jpg"
     },
     {
         "name": "55 test",

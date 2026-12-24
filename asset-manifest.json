@@ -1,10 +1,16 @@
 {
   "files": {
-    "main.css": "./static/css/main.5f52081b.css",
-    "main.js": "./static/js/main.59d79f55.js",
-    "static/css/118.74e00604.chunk.css": "./static/css/118.74e00604.chunk.css",
-    "static/js/118.6b81de9e.chunk.js": "./static/js/118.6b81de9e.chunk.js",
-    "static/js/201.0cdab854.chunk.js": "./static/js/201.0cdab854.chunk.js",
+    "main.css": "./static/css/main.2df5bff8.css",
+    "main.js": "./static/js/main.c5fd2357.js",
+    "static/css/50.369230cb.chunk.css": "./static/css/50.369230cb.chunk.css",
+    "static/js/50.70630ff1.chunk.js": "./static/js/50.70630ff1.chunk.js",
+    "static/css/305.ea503ec8.chunk.css": "./static/css/305.ea503ec8.chunk.css",
+    "static/js/305.f060fd60.chunk.js": "./static/js/305.f060fd60.chunk.js",
+    "static/js/538.33144708.chunk.js": "./static/js/538.33144708.chunk.js",
+    "static/js/860.3927f626.chunk.js": "./static/js/860.3927f626.chunk.js",
+    "static/js/124.6f2e83a3.chunk.js": "./static/js/124.6f2e83a3.chunk.js",
+    "static/media/aiden0z-pptx-renderer.browser.es.js": "./static/media/aiden0z-pptx-renderer.browser.es.feeb64738900645acb47.js",
+    "static/media/pdf.worker.min.mjs": "./static/media/pdf.worker.min.6ebea52ec5714a717071.mjs",
     "static/media/home-reno.jpg": "./static/media/home-reno.6dbfdb8f8108d02e561c.jpg",
     "static/media/archie.jpg": "./static/media/archie.5b7f4f1ae12163d4afc6.jpg",
     "static/media/crystal.jpg": "./static/media/crystal.e95a3c8ec4a049d566dd.jpg",
@@ -14,17 +20,23 @@
     "static/media/barlow-semi-condensed-latin-400-normal.woff2": "./static/media/barlow-semi-condensed-latin-400-normal.2c9abb3ed6e2c80cd02f.woff2",
     "static/media/barlow-semi-condensed-latin-500-normal.woff": "./static/media/barlow-semi-condensed-latin-500-normal.731ad0982d348d461c6a.woff",
     "static/media/barlow-semi-condensed-latin-400-normal.woff": "./static/media/barlow-semi-condensed-latin-400-normal.68cac0e33c130eec2285.woff",
+    "static/media/michroma-latin-400-normal.woff2": "./static/media/michroma-latin-400-normal.51ae0d3d735eb30a8783.woff2",
+    "static/media/michroma-latin-400-normal.woff": "./static/media/michroma-latin-400-normal.58fdebe0c32c76e95b58.woff",
     "static/media/ibm-plex-mono-latin-400-normal.woff2": "./static/media/ibm-plex-mono-latin-400-normal.631eb36b43205f2ad8a9.woff2",
     "static/media/ibm-plex-mono-latin-400-normal.woff": "./static/media/ibm-plex-mono-latin-400-normal.7128f5900503fecf2e22.woff",
     "index.html": "./index.html",
-    "main.5f52081b.css.map": "./static/css/main.5f52081b.css.map",
-    "main.59d79f55.js.map": "./static/js/main.59d79f55.js.map",
-    "118.74e00604.chunk.css.map": "./static/css/118.74e00604.chunk.css.map",
-    "118.6b81de9e.chunk.js.map": "./static/js/118.6b81de9e.chunk.js.map",
-    "201.0cdab854.chunk.js.map": "./static/js/201.0cdab854.chunk.js.map"
+    "main.2df5bff8.css.map": "./static/css/main.2df5bff8.css.map",
+    "main.c5fd2357.js.map": "./static/js/main.c5fd2357.js.map",
+    "50.369230cb.chunk.css.map": "./static/css/50.369230cb.chunk.css.map",
+    "50.70630ff1.chunk.js.map": "./static/js/50.70630ff1.chunk.js.map",
+    "305.ea503ec8.chunk.css.map": "./static/css/305.ea503ec8.chunk.css.map",
+    "305.f060fd60.chunk.js.map": "./static/js/305.f060fd60.chunk.js.map",
+    "538.33144708.chunk.js.map": "./static/js/538.33144708.chunk.js.map",
+    "860.3927f626.chunk.js.map": "./static/js/860.3927f626.chunk.js.map",
+    "124.6f2e83a3.chunk.js.map": "./static/js/124.6f2e83a3.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.5f52081b.css",
-    "static/js/main.59d79f55.js"
+    "static/css/main.2df5bff8.css",
+    "static/js/main.c5fd2357.js"
   ]
 }

@@ -701,7 +701,7 @@ const showFinish = () => {   // runs straight after a frame is drawn, while its 
   $('finish-title').textContent = title;
   $('stats').replaceChildren(...stats.flatMap(([a, b]) => [Object.assign(document.createElement('dt'), { textContent: a }), Object.assign(document.createElement('dd'), { textContent: b })]));
   const algae = mission() === 'samples';
-  $('buy').textContent = algae ? 'see the algae grower' : 'get this rover'; $('buy').href = algae ? '../#products/aquaphyto' : '../#products/aii3-rover';
+  $('buy').textContent = algae ? 'see the algae grower' : 'get this rover'; $('buy').href = algae ? '../products/aquaphyto/' : '../products/aii3-rover/';
   finishBox.showModal();
 };
 const cardFile = () => new Promise(done => $('card').toBlob(b => done(new File([b], 'aii3-rover-run.png', { type: 'image/png' }))));
