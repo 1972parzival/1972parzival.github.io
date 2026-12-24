@@ -727,15 +727,5 @@
         "site": "./blog/0 directory.html",
         "summary": "An index of the earlier Aii3 projects, with links to each one.",
         "cover": "assets/images/img-6791-1836x1224.jpg"
-    },
-    {
-        "name": "55 test",
-        "file": "logo.obj",
-        "site": "./blog/55 test.html",
-        "title": "test",
-        "tags": [
-            "test"
-        ],
-        "date": "2026-12-24"
     }
 ]
